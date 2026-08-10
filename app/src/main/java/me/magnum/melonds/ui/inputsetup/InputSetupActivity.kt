@@ -137,6 +137,13 @@ class InputSetupActivity : AppCompatActivity() {
         return super.onGenericMotionEvent(event)
     }
 
+    override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
+        if (onGenericMotionEvent(event)) {
+            return true
+        }
+        return super.dispatchGenericMotionEvent(event)
+    }
+
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.action == KeyEvent.ACTION_DOWN && viewModel.inputUnderAssignment.value != null) {
             @SuppressLint("GestureBackNavigation")
